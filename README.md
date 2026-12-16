@@ -14,6 +14,10 @@ Upload one or more videos, or give the agent a local path. Add branding when pro
 
 Next time, say “Use the Leadbase Video Ad Editor.” In a compatible agent without automatic skill discovery, give it the portable launcher path printed during setup.
 
+## How the three versions differ
+
+[Compare the same recording in all three formats](skills/leadbase-ad-editor/references/format-examples.md). The editor uses those examples for framing and pacing. It selects techniques from the [MotionVideo reference library](skills/leadbase-ad-editor/references/animation-references.md) to illustrate your message in your brand. The examples stay outside your finished ad.
+
 ## Installation instructions for the agent
 
 1. Identify the current host. Use Python 3.9 or newer. If necessary, help set up Python from its official distribution using normal permissions. Download [install.py](https://raw.githubusercontent.com/editorjesse/leadbase-ad-editor/main/install.py) from this repository into a fresh temporary folder, inspect it and run it from that folder. Do not execute a remote shell pipeline. No GitHub account or Git clone is needed.

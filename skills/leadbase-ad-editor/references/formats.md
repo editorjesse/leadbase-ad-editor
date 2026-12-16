@@ -1,6 +1,6 @@
 # Visual direction for all three styles
 
-All styles use the same cleaned recorded message and brand profile. Use the [original storyboard](storyboard.html) and any actual member-supplied examples. The storyboard demonstrates composition and timing only. These examples supply visual direction, not permission to reuse another business's identity, footage, offers, or claims. Before styles 1/2 animation code, use [the curated animation library and bounded MotionVideo search](animation-references.md). External inspiration refines the explanatory mechanism; it does not replace this format direction or override the member's brand.
+All styles use the same cleaned recorded message and brand profile. Start with the [three matched video references](format-examples.md) for how each format works. Member instructions and the framing, speech and readability rules here take precedence over incidental choices in the samples. Before animation code for styles 1 and 2, use the [MotionVideo library](animation-references.md) to choose techniques suited to this recording.
 
 ## Shared portrait framing and square safety
 
@@ -14,16 +14,16 @@ Check an actual centered square crop of representative rendered frames internall
 
 ## Phone-size composition in every brand
 
-Use the storyboard and any approved examples for readable proportions, visual hierarchy, and pacing, not for their particular colors or industry. Choose typography, illustration shapes, textures, and light/dark treatments from the member's brand. The same principles must work for a white, blue, black, green, or other appropriate palette.
+Use the matched ads and any member-approved examples for readable proportions, visual hierarchy, and pacing, not for their particular colors or industry. Choose typography, illustration shapes, textures, and light/dark treatments from the member's brand. The same principles must work for a white, blue, black, green, or other appropriate palette.
 
 Design the main illustration to occupy the available centered-square interior confidently. Enlarge the meaningful object and relationship, simplify secondary details, and use fewer readable labels instead of a small diagram surrounded by empty space. A product/document cover shown as evidence must be large enough to understand; if its fine print is not part of the message, treat it as texture and show the essential meaning in a readable headline. An arrow and two tiny labels alone rarely explain a substantial idea. Use the outer portrait area for atmosphere and decoration without moving essential information outside square safety.
 
-Judge actual output at about **360×640**, alongside the storyboard or an approved example at the same displayed size. Before a full pass, check the opening and each distinct scene's main state, including its largest presenter position. Can the viewer immediately identify the main object, read the caption and essential labels, and follow the relationship without zooming? If not, enlarge, simplify, or sequence the elements; do not solve crowding by shrinking everything. Inspect representative motion too, since a legible still can still pass too quickly. This is an internal check, not a member approval step or another required export.
+Judge actual output at about **360×640**, alongside the matching format example at the same displayed size. Before a full pass, check the opening and each distinct scene's main state, including its largest presenter position. Can the viewer immediately identify the main object, read the caption and essential labels, and follow the relationship without zooming? If not, enlarge, simplify, or sequence the elements; do not solve crowding by shrinking everything. Inspect representative motion too, since a legible still can still pass too quickly. This is an internal check, not a member approval step or another required export.
 
 ## Compact, phone-readable captions in every style
 
 - One line per caption, broken into short natural phrases, typically 2–6 words. Preserve all spoken words and useful sentence/list boundaries; do not abbreviate the transcript to force fit.
-- Start around **50 px at 1080-wide output** (often 48–56 px depending on the typeface), in a readable medium/semibold weight. Compare actual glyph height at phone size with the storyboard and any approved examples, especially style 1. This is a starting point, not a rigid font-size target: captions should be comfortably readable rather than visually tiny or dominant. Scale proportionally for another canvas. The current direction supersedes older smaller caption defaults in saved profiles unless the member explicitly prefers them; preserve their font/color choices.
+- Start around **50 px at 1080-wide output** (often 48–56 px depending on the typeface), in a readable medium/semibold weight. Compare actual glyph height at phone size with the matched ads and any member-approved examples, especially style 1. This is a starting point, not a rigid font-size target: captions should be comfortably readable rather than visually tiny or dominant. Scale proportionally for another canvas. The current direction supersedes older smaller caption defaults in saved profiles unless the member explicitly prefers them; preserve their font/color choices.
 - Default to white text on a closely fitted opaque black box, approximately 14 px horizontal / 7 px vertical padding with a modest radius. Use supplied branding when requested. Avoid a fixed full-width slab or tall empty box.
 - Keep line width below roughly 82% of the square's width and choose natural breaks before shrinking the font. Measure the actual chosen font and inspect rendered glyphs; a character count is only a first pass.
 - Place captions in a stable zone inside the square, usually near y=1280–1360, adapted to face/graphics. Move the scene or presenter footprint when necessary. Do not cover the mouth, eyes, diagram values, CTA, or disclaimers. Keep the whole box inside the safe margins.
@@ -31,7 +31,7 @@ Judge actual output at about **360×640**, alongside the storyboard or an approv
 
 ## 1 — Animation-led story with presenter cutout
 
-Inspect the presenter layouts in the [storyboard](storyboard.html). Follow how the presenter makes space for a comparison and returns for the conclusion.
+Check the changes in presenter side and scale around 6, 9 and 20.5 seconds in [style 1](format-examples.md). Plan these movements around the new evidence.
 
 ### Scene design
 
@@ -53,7 +53,7 @@ Reuse a working installed method. If new tooling is needed, prefer a documented 
 
 ## 2 — Talking head with illustrative cutaways
 
-Inspect the full-screen comparison and offer in the [storyboard](storyboard.html). Use full-frame, naturally reframed camera footage between **full-screen** animated scenes; preserve continuous spoken audio beneath the cutaways. Use relevant illustrations including building checklists, an explained share/comparison, contrasts, process, and a purposeful CTA, when supported by this recording.
+Compare the [style 2 checklist and closing action](format-examples.md) with their style 1 counterparts. Use full-frame, naturally reframed camera footage between **full-screen** animated scenes; preserve continuous spoken audio beneath the cutaways. Use relevant illustrations including building checklists, an explained share/comparison, contrasts, process, and a purposeful CTA, when supported by this recording.
 
 Give each cutaway a clear explanatory mechanism and readable progression. Use it for an important point or to cover a cleanup cut. Return to the camera at a sensible moment without a flashed frame or clipped speech. There is no fixed graphics/footage ratio.
 
@@ -69,7 +69,7 @@ For talking-head sections, follow the cover/crop rules above even with a landsca
 
 ## 3 — Talking head with captions
 
-Use the original camera setting, cleanup cuts, full-frame proportional reframing, and compact captions. Apply the same landscape-to-portrait and square-safe face checks as style 2. This style has no presenter cutout or illustrative animation. Do not add complexity through gratuitous punch-ins, music, effects, or a separate review interface.
+Use [style 3](format-examples.md) to check caption rhythm through movement. Keep the original camera setting, cleanup cuts, full-frame proportional reframing, and compact captions. Apply the same landscape-to-portrait and square-safe face checks as style 2. This style has no presenter cutout or illustrative animation. Do not add complexity through gratuitous punch-ins, music, effects, or a separate review interface.
 
 
 ## A clean ending shared across all three
