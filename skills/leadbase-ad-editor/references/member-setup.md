@@ -1,0 +1,29 @@
+# Local setup for Codex desktop and Claude Code
+
+Use the release selected by the launcher. Work in the member’s current project. Keep shared tools under the support root, outside versioned releases. Do not edit global settings or memory. Reuse dependencies first, and handle missing prerequisites with the host’s normal permissions.
+
+## Host and paths
+
+- **macOS:** use available local runtimes with quoted absolute paths. Detect Apple Silicon vs Intel for renderer downloads.
+- **Windows:** this kit's Tesseract renderer targets native 64-bit Windows x86_64. Use native Windows Python/Node/FFmpeg and paths in Codex desktop or Claude Code. Claude Code itself can run in WSL, but that does not make a Linux renderer available: move this workflow to a native Windows session instead of mixing `/mnt/c` paths, Linux Python, and a Windows executable. Identify unsupported architectures before heavy installs.
+- **Claude Code:** launch it from the project folder with `claude`, or select that local folder in a Claude Code interface. File paths work even where a chat upload control is unavailable. The official [Claude Code setup](https://code.claude.com/docs/en/setup) documents native Windows shells and supported hosts.
+- **Codex desktop:** use a chat with local file and command access. [Official desktop guidance](https://developers.openai.com/codex/app/).
+
+Use `pathlib`, argument arrays, and host-appropriate executable names. Do not paste macOS-specific Homebrew paths, shell activation commands, `open`, `rm -rf`, or Bash heredocs into native PowerShell. Invoke a virtual environment's Python directly: `Tools/python-env/bin/python` on Mac, `Tools/python-env/Scripts/python.exe` on Windows. The packaged helpers use only Python's standard library; the project helper calls FFprobe for output validation.
+
+## Reuse and defer downloads
+
+First inventory working versions of Tesseract, Python, Node/npm, FFmpeg/FFprobe, fonts, transcription, and matting tools. Read any configured permanent `shared-tools.json` registry first and keep its working installations at their existing paths. Save verified absolute paths/versions there, or in `Tools/toolchain.json` when no registry is configured. A registry location is not an instruction to relocate or duplicate shared tools. Reuse compatible installs and caches rather than reinstalling for each agent, style, or recording. Basic setup can collect branding and the video before pulling large dependencies. Explain unavoidable first-run downloads in one sentence, not a long technical questionnaire.
+
+1. **Tesseract:** follow [assembly and installation](assembly.md). Reuse a matching installation. Keep new verified download/extraction files under the support root’s `Tools/`; use the publisher's supported installed launcher. Record any publisher installation outside this workspace. Do not disable platform security or claim a downloaded archive is a tested renderer.
+2. **Transcription:** prefer a reusable Python environment under `Tools/` for [WhisperX](https://github.com/m-bain/whisperX). Check the publisher's current supported Python/dependency versions before install. Use a modest suitable model and cache it once; CPU/int8 on Mac or Windows without a confirmed compatible GPU. No diarization, speaker tokens, or CUDA installation by default. Run transcription/alignment once per recording, correct against speech, then reuse it for all styles. A supplied accurate timed transcript may be reused after verification rather than transcribing again.
+3. **Animations:** Node/npm and the bundled [Remotion skill](../../member-remotion/SKILL.md). Install compatible locked packages once under `Tools/animations/`, with per-project source/renders under `Working Files/`. Reuse the available headless browser. Use CLI rendering, not Studio or a browser review server. Check publisher terms for the actual use; do not promise every dependency is free for every team.
+4. **Matting:** only style 1 needs it. Follow `formats.md`; evaluate one documented local method on a short sample before processing the full recording. Reuse its model/runtime. Deliver the other styles if this capability is blocked.
+
+Separate shared dependencies from disposable job caches. Keep reusable environments, Remotion/node_modules, browser installs, and model weights under shared `Tools/` locations or their existing installation paths; preserve them at completion. Put temporary render data and regeneratable job caches under the recording’s `Working Files/cache/` where supported. A workspace-local `Tools/cache/` is removable only when its actual contents are regeneratable, exclusive to this finished project, and unused by other recordings or projects. Do not clear it wholesale if it also contains shared model weights, runtimes, or another project’s cache. Record cache ownership/paths in project metadata. Do not change HOME or relocate an existing shared cache. Verify actual cache locations rather than claiming all downloads stayed local.
+
+## Execution and limits
+
+Use the host's ordinary permission flow for downloads and commands. Do not disable approvals or install unrelated global tools. For a failure, read the exact error, make at most two targeted repairs, then preserve progress and explain the specific blocker. Stop before an unauthorized paid/cloud fallback. Do not request private repository access for a public tool.
+
+Check unfamiliar APIs against official publisher docs or the installed help/schema once, then reuse working commands. Small render/import/matte checks establish capability without rerendering whole videos. Avoid concurrent heavy renders when they compete for RAM/CPU. When authorized, export style 3 early, then 2 and 1 as ready. These are local agent instructions, not a bundled binary editor or universal installer. Report only checks actually performed; documentation support does not establish that a fresh Windows or Claude Code installation was tested on this machine.

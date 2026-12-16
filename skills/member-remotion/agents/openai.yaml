@@ -1,0 +1,4 @@
+interface:
+  display_name: "Member Ad Animations"
+  short_description: "Build scene-led illustrations for member video ads"
+  default_prompt: "Use $member-remotion to illustrate my recorded message with branded, square-safe scenes."

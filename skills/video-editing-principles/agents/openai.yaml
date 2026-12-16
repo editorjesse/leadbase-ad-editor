@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Editing Principles"
+  short_description: "Shared editorial judgment across clients and tools"
+  default_prompt: "Use $video-editing-principles for this video editing task."

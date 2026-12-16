@@ -1,0 +1,4 @@
+interface:
+  display_name: "Leadbase Video Ad Editor"
+  short_description: "Make three branded video ads and revise them in chat"
+  default_prompt: "Use $leadbase-ad-editor to turn my recordings into three branded ads each and return the videos for review in chat."
