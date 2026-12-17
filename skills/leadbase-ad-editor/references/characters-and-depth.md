@@ -1,6 +1,6 @@
 # Characters, metaphors and depth
 
-Use the indicated seconds as viewing cues in the source. Retime the idea to the member’s speech.
+Use the indicated seconds as viewing cues in the source. Retime the idea to the member’s speech. [Offline staging sketches](characters-and-depth.svg) show original examples for these six studies.
 
 ## Character action and visual metaphors
 

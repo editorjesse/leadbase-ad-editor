@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 SCHEMA = "leadbase-video-project/v1"
-EXPORTS = ["01-animated-background.mp4", "02-animated-cutaways.mp4", "03-talking-head.mp4"]
+EXPORTS = ["01-animated-background.mp4", "02-animated-cutaways.mp4", "03-talking-head.mp4", "04-b-roll.mp4"]
 
 
 def now():
@@ -90,7 +90,19 @@ def initialize(root, source, delivery_root):
             "final_export_folder": data["final_export_folder"]}
 
 
+def intended_styles(data):
+    names = data.get("expected_exports")
+    if names == EXPORTS:
+        return EXPORTS
+    request = data.get("choices", {}).get("omit_b_roll_request")
+    if (names == EXPORTS[:-1] and isinstance(request, str) and request.strip()
+            and EXPORTS[-1] not in data.get("delivery", {})):
+        return EXPORTS[:-1]
+    raise ValueError("Unexpected export set. Use the project's recorded release and explicit user scope.")
+
+
 def final_paths(root, data):
+    styles = intended_styles(data)
     folder = data.get("final_export_folder")
     if not folder:
         raise ValueError("Record the main project's final_export_folder before sealing")
@@ -98,13 +110,13 @@ def final_paths(root, data):
     work = root / "Working Files"
     if folder == work or work in folder.parents:
         raise ValueError("Approved exports cannot live in disposable Working Files")
-    names = data.get("final_filenames", {style: root.name + "-" + style for style in EXPORTS})
-    if (not isinstance(names, dict) or set(names) != set(EXPORTS)
-            or len(set(names.values())) != len(EXPORTS)
+    names = data.get("final_filenames", {style: root.name + "-" + style for style in styles})
+    if (not isinstance(names, dict) or set(names) != set(styles)
+            or len(set(names.values())) != len(styles)
             or any(not isinstance(name, str) or not name or Path(name).name != name
                    or name in {".", ".."} or "/" in name or "\\" in name for name in names.values())):
-        raise ValueError("Final filenames must be three distinct plain filenames")
-    return {style: folder / names[style] for style in EXPORTS}
+        raise ValueError("Final filenames must be distinct plain filenames")
+    return {style: folder / names[style] for style in styles}
 
 
 def original_path(root, data):
@@ -179,9 +191,9 @@ def seal(root, ffprobe, approval_text=None, approved_by="User"):
         delivery[style] = entry
     values = list(delivery.values())
     if max(d["fps"] for d in values) - min(d["fps"] for d in values) > 0.01:
-        raise ValueError("The three styles use inconsistent frame rates")
+        raise ValueError("The styles use inconsistent frame rates")
     if max(d["duration"] for d in values) - min(d["duration"] for d in values) > 2 / min(d["fps"] for d in values):
-        raise ValueError("The three styles do not share the same cleaned-speech duration")
+        raise ValueError("The styles do not share the same cleaned-speech duration")
     data.update({"delivery": delivery, "sealed_at": now(), "status": "complete"})
     save(root, data)
     return {"status": "complete", "exports": delivery,
@@ -190,8 +202,8 @@ def seal(root, ffprobe, approval_text=None, approved_by="User"):
 
 def verified_finals(root, data):
     delivery = data.get("delivery")
-    if not isinstance(delivery, dict) or set(delivery) != set(EXPORTS):
-        raise ValueError("All three approved final records are required before cleanup")
+    if not isinstance(delivery, dict) or set(delivery) != set(intended_styles(data)):
+        raise ValueError("All intended approved final records are required before cleanup")
     paths = final_paths(root, data)
     for style, path in paths.items():
         entry = delivery[style]

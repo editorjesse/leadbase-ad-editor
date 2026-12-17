@@ -1,6 +1,6 @@
 # Location, scale and photography
 
-Use the indicated seconds as viewing cues in the source. Retime the idea to the member’s speech.
+Use the indicated seconds as viewing cues in the source. Retime the idea to the member’s speech. [Offline staging sketches](space-and-photography.svg) show original examples for these six studies.
 
 ## Maps and isometric views
 

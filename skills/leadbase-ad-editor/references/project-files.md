@@ -2,7 +2,7 @@
 
 ## Delivery and support locations
 
-Use the main project's lowercase `exports/` folder for approved finals. Keep its files flat and recording-prefixed, for example `IMG_3253-01-animated-background.mp4`, `IMG_3253-02-animated-cutaways.mp4`, and `IMG_3253-03-talking-head.mp4`.
+Use the main project's lowercase `exports/` folder for approved finals. Keep its files flat and recording-prefixed, for example `IMG_3253-01-animated-background.mp4`, `IMG_3253-02-animated-cutaways.mp4`, `IMG_3253-03-talking-head.mp4`, and `IMG_3253-04-b-roll.mp4`.
 
 ```text
 Main project/
@@ -28,7 +28,7 @@ With a configured permanent root, use `Brands/<brand-slug>/brand-profile.json` a
 
 Store the resolved release tag from VERSION as workflow_version in each new recording record. For future revisions, use the recorded release. Create folders only when used. Reuse canonical recordings already in `raw footage/`; do not make an extra `Originals/` copy by default. If importing from elsewhere, preserve that source and copy into `raw footage/` only if needed for the requested archive. Compare hashes before reusing an existing name; never overwrite a different source. Preserve supplied scripts, artwork, licenses, and sidecars that are still needed.
 
-Use one descriptive recording project per source. Keep all editable media, scene source, captions, timing data, diagnostic audio/images, and render scratch under its `Working Files/`. No separate review app or review server is needed. Keep the current three style filenames in `Working Files/Review/`; render to temporary files and replace them only after successful verification. Keep superseded versions under `Working Files/Versions/`. A main-project `Review/` folder is optional and temporary, never the approved destination.
+Use one descriptive recording project per source. Keep all editable media, scene source, captions, timing data, diagnostic audio/images, and render scratch under its `Working Files/`. No separate review app or review server is needed. Keep the current style files in `Working Files/Review/`; render to temporary files and replace them only after successful verification. Keep superseded versions under `Working Files/Versions/`. A main-project `Review/` folder is optional and temporary, never the approved destination.
 
 ## Approval and exact versions
 
@@ -51,15 +51,15 @@ python <skill>/scripts/project_files.py clean <recording-project> --approved --p
 
 Promote approved copies before `seal`. `seal` checks native 1080x1920 H.264/AAC streams, positive consistent duration/frame rate, final hashes, and available current review hashes. Supply the actual approval text when registering a newly approved set; without it, existing matching approval records are required. Sealing retains approval data and marks the approved set complete. It does not replace speech, picture, caption, sound, or playback review. Never weaken checks to conceal a blocked style.
 
-`plan-cleanup` verifies the surviving original, all three approved final hashes, project identity, canonical working path, and absence of nested mounts. `clean` requires recorded cleanup authorization plus completion/stopped-process flags and the exact managed working path. It removes only that recording's `Working Files/`; child symlinks are unlinked without traversing their targets. Use the bounded checks below for other disposable copies/caches. If a helper rejects a path, investigate the exact mismatch; do not bypass it with broader deletion.
+`plan-cleanup` verifies the surviving original, all intended approved final hashes, project identity, canonical working path, and absence of nested mounts. `clean` requires recorded cleanup authorization plus completion/stopped-process flags and the exact managed working path. It removes only that recording's `Working Files/`; child symlinks are unlinked without traversing their targets. Use the bounded checks below for other disposable copies/caches. If a helper rejects a path, investigate the exact mismatch; do not bypass it with broader deletion.
 
-Older projects may retain different layouts. Inspect their approved manifests and surviving originals before recording the actual `original` and `final_export_folder` paths. Preserve their approval history. For an explicitly requested legacy naming scheme, record `final_filenames` as a map from the three canonical style names to their actual distinct filenames in the recorded final folder; otherwise keep the recording-prefixed default. Do not infer that an old export is a draft or rename/move unrelated files merely to match the new default.
+Resume earlier three-style projects with their recorded release. Never add a missing fourth file to a historical approval. Older projects may retain different layouts. Inspect their approved manifests and surviving originals before recording the actual `original` and `final_export_folder` paths. Preserve their approval history. For an explicitly requested legacy naming scheme, record `final_filenames` as a map from the intended canonical style names to their actual distinct filenames in the recorded final folder; otherwise keep the recording-prefixed default. Do not infer that an old export is a draft or rename/move unrelated files merely to match the new default.
 
 ## Chat delivery
 
-Subject to the user’s export preferences, deliver all three review files promptly with clear style labels and clickable absolute paths. Use supported inline previews only when the user allows them. After approval, link `exports/` and the approved recording-prefixed files. Keep drafts/editable files during unresolved review. Offer revisions in chat. Explicit approval can use any clear wording.
+Subject to the user’s export preferences, deliver the four review files as they become available with clear style labels and clickable absolute paths. Use supported inline previews only when the user allows them. After approval, link `exports/` and the approved recording-prefixed files. Keep drafts/editable files during unresolved review. A pending fourth style does not block review of 01–03. Keep its slot open until resolved. If the user explicitly drops B-roll, record their exact instruction in `choices.omit_b_roll_request` and remove only `04-b-roll.mp4` from `expected_exports` before sealing the remaining set. Never infer this choice from missing footage. Offer revisions in chat. Explicit approval can use any clear wording.
 
-Use the batch size and review preference from intake. All-at-once jobs continue without a pause between recordings. Carry reusable approved treatment into the next source without copying another recording's claims. Approving one set allows its promotion; batch cleanup waits until all current intended versions in the project are approved. Do not remove another recording's review files or a cache it still needs.
+Use the batch size and review preference from intake. All-at-once jobs continue without a pause between recordings. Carry brand identity and requested series conventions across the batch. Choose the action for each recording from its own claims and evidence. Reuse research where the same mechanism fits. Approving one set allows its promotion; batch cleanup waits until all current intended versions in the project are approved. Do not remove another recording's review files or a cache it still needs.
 
 ## Completion cleanup
 

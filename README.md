@@ -1,6 +1,6 @@
 # Leadbase Video Ad Editor
 
-Turn each talking-head recording into three vertical ads. Get an animated story with a presenter cutout, a version with full-screen animated cutaways, and a talking-head edit with captions. Request revisions in the same chat.
+Turn each talking-head recording into four vertical ads. Get an animated story with a presenter cutout, a version with full-screen animated cutaways, a talking-head edit with captions, and a live-action B-roll version. Request revisions in the same chat.
 
 ## Install once
 
@@ -10,13 +10,15 @@ Open Codex desktop, Claude Code, or a compatible agent with local files, termina
 Install the Leadbase Video Ad Editor from https://github.com/editorjesse/leadbase-ad-editor using its installation instructions. Set it up for this agent with automatic update checks. Start in this chat and ask me for my videos.
 ```
 
-Upload one or more videos, or give the agent a local path. Add branding when prompted or say “skip”. For multiple videos, choose one at a time, groups of any size, or all at once. Each recording gets three versions. After review, tell the agent what to change or which versions to keep as finals.
+Upload one or more videos, or give the agent a local path. Add branding when prompted or say “skip”. For multiple videos, choose one at a time, groups of any size, or all at once. The editor prepares four versions per recording. You can include your own B-roll. After review, tell the agent what to change or which versions to keep as finals.
 
 Next time, say “Use the Leadbase Video Ad Editor.” In a compatible agent without automatic skill discovery, give it the portable launcher path printed during setup.
 
-## How the three versions differ
+## How the four versions differ
 
-[Compare the same recording in all three formats](skills/leadbase-ad-editor/references/format-examples.md). The editor uses those examples for framing and pacing. It selects techniques from the [MotionVideo reference library](skills/leadbase-ad-editor/references/animation-references.md) to illustrate your message in your brand. The examples stay outside your finished ad.
+[Compare the same recording in the first three formats](skills/leadbase-ad-editor/references/format-examples.md). The editor chooses motion from your message, your brand and the [MotionVideo reference library](skills/leadbase-ad-editor/references/animation-references.md). It uses the example ads only to check format details after design.
+
+The [fourth version](skills/leadbase-ad-editor/references/b-roll.md) cuts between you and real footage, with your voice and captions throughout. It uses no animation. The editor first looks for supporting clips you supplied, then searches Pixabay through Leadbase’s shared search, with Internet Archive as backup. No stock account or API key is needed. Only generic shot descriptions go to the search service. If you want more or fewer cutaways, ask in the same chat. If a shot is missing or its usage rights are unclear, you get the available versions and a short suggestion for the footage needed to finish the fourth.
 
 ## Installation instructions for the agent
 

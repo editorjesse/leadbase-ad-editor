@@ -1,6 +1,6 @@
 # Physical products and software
 
-Use the indicated seconds as viewing cues in the source. Retime the idea to the member’s speech.
+Use the indicated seconds as viewing cues in the source. Retime the idea to the member’s speech. [Offline staging sketches](products-and-interfaces.svg) show original examples for these six studies.
 
 ## Physical product demonstrations
 

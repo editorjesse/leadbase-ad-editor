@@ -2,6 +2,8 @@
 
 Keep an editable project per style under the recording’s Working Files. Resolve timing from the shared speech cuts and caption data. Account for orientation and source frame rate before compositing. The default canvas is 1080×1920. Keep critical information in the middle 1080×1080 and verify real output with FFprobe.
 
+For style 4 start from the shared camera edit. Put trimmed, muted live-action clips above it and static captions above both. Use fixed crops per insert. For the [synchronized stack](b-roll.md#frame-a-wide-shot), repeat one decoded frame in three rows or align three muted video layers to the same source and timeline range. Keep the cleaned speech as the only audio track. Skip illustration and matting work for this style.
+
 ## Tesseract
 
 Reuse an installed Tesseract video skill and CLI 0.1.0 if available. Check `tsrct --version` on PATH or under `~/Library/Application Support/Tesseract/bin` on macOS or `%LOCALAPPDATA%\Tesseract\bin` on Windows. The executable is tsrct.cmd on Windows.

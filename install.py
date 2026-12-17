@@ -20,7 +20,7 @@ ENTRY = "skills/leadbase-ad-editor/SKILL.md"
 MAX = 16 * 1024 * 1024
 LAUNCHER = """---
 name: leadbase-ad-editor
-description: Turn one or more talking-head recordings into three branded video ads each. Use for Leadbase ad edits, batches and chat revisions.
+description: Turn one or more talking-head recordings into branded video ads including B-roll. Use for Leadbase ad edits, batches and chat revisions.
 ---
 
 # Leadbase Video Ad Editor
@@ -142,10 +142,18 @@ def resolve(root, resume=None):
         return cached(root, (root / "current").read_text().strip())
 
 
+# Recognize the exact launcher shipped before B-roll. Preserve custom launchers.
+LEGACY_LAUNCHER_SHA256 = "da241baa961d01f0d3937c0278c0797567b9c133b83c2f3036f459a8e9a451e9"
+
+def is_standard_launcher(marker):
+    text = marker.read_text(encoding="utf-8")
+    return text == LAUNCHER or hashlib.sha256(text.encode()).hexdigest() == LEGACY_LAUNCHER_SHA256
+
+
 def install(target):
     marker = target / "SKILL.md"
     if target.is_symlink() or (target.exists() and
-            (not marker.is_file() or marker.is_symlink() or marker.read_text(encoding="utf-8") != LAUNCHER)):
+            (not marker.is_file() or marker.is_symlink() or not is_standard_launcher(marker))):
         raise ValueError(f"Existing custom installation left intact: {target}")
     target.mkdir(parents=True, exist_ok=True)
     write_atomic(target / "install.py", Path(__file__).read_bytes())

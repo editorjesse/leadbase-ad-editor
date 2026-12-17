@@ -1,6 +1,6 @@
 # Typography and transformations
 
-Use the indicated seconds as viewing cues in the source. Retime the idea to the member’s speech.
+Use the indicated seconds as viewing cues in the source. Retime the idea to the member’s speech. [Offline staging sketches](type-and-transitions.svg) show original examples for these six studies.
 
 ## Kinetic typography
 

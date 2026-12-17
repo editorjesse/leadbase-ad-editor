@@ -27,6 +27,18 @@ class EditorTest(unittest.TestCase):
         self.home = Path(temp.name).resolve()
         self.root = self.home / ".leadbase-ad-editor"
 
+    def test_reinstall_legacy_launcher_only(self):
+        target = self.home / "launcher"
+        target.mkdir()
+        marker = target / "SKILL.md"
+        legacy = install.LAUNCHER.replace("branded video ads including B-roll", "three branded video ads each")
+        marker.write_text(legacy, encoding="utf-8")
+        install.install(target)
+        self.assertEqual(marker.read_text(encoding="utf-8"), install.LAUNCHER)
+        marker.write_text(legacy + "Custom setting", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            install.install(target)
+
     def online(self, tag=None, archive=None):
         tag = tag or self.tag
         archive = archive or self.archive
@@ -115,8 +127,34 @@ class EditorTest(unittest.TestCase):
             record = json.loads((job / "project.json").read_text())
             self.assertEqual(record["workflow_version"], self.tag)
             self.assertEqual(Path(record["original"]).read_bytes(), source.read_bytes())
-            self.assertEqual(len(record["expected_exports"]), 3)
+            self.assertEqual(len(record["expected_exports"]), 4)
             self.assertFalse(record["choices"]["cleanup_authorized"])
             self.assertNotEqual(subprocess.run([sys.executable, str(tool), "plan-cleanup",
                                                str(job)], capture_output=True).returncode, 0)
             self.assertTrue((job / "Working Files").is_dir())
+
+    def test_offline_motion_studies(self):
+        import xml.etree.ElementTree as ET
+        with self.online():
+            refs = install.resolve(self.root).parent / "references"
+        found = set()
+        for chapter in refs.glob("*.md"):
+            ids = re.findall(r"^### ([A-Z][0-9]+) · ", chapter.read_text(), re.M)
+            if not ids:
+                continue
+            link = re.search(r"\]\(([-a-z]+\.svg)\)", chapter.read_text())
+            self.assertIsNotNone(link, chapter.name)
+            svg = ET.parse(refs / link.group(1)).getroot()
+            for element in svg.iter():
+                self.assertNotIn(element.tag.split("}")[-1], ["script", "image", "foreignObject"])
+                self.assertFalse(any(key.endswith("href") for key in element.attrib))
+            for code in ids:
+                self.assertNotIn(code, found)
+                found.add(code)
+                strip = svg.find(f".//*[@id='{code}']")
+                self.assertIsNotNone(strip, code)
+                frames = strip.findall(".//*[@clip-path]")
+                self.assertEqual(len(frames), 3, code)
+                self.assertTrue(all(len(frame) for frame in frames), code)
+                self.assertEqual(len({ET.tostring(frame) for frame in frames}), 3, code)
+        self.assertEqual(len(found), 30)

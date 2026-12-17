@@ -1,6 +1,6 @@
 # Evidence and process
 
-Use the indicated seconds as viewing cues in the source. Retime the idea to the member’s speech.
+Use the indicated seconds as viewing cues in the source. Retime the idea to the member’s speech. [Offline staging sketches](evidence-and-process.svg) show original examples for these six studies.
 
 ## Data and comparisons
 
